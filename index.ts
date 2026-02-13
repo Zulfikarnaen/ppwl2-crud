@@ -120,33 +120,33 @@ else {
 }
 }
 
-else if (command === "search") {
-  if (!value) {
-    console.log("Contoh: bun run index.ts search kata_kunci");
-  } else {
-    const file = Bun.file(FILE_NAME);
-    if (!(await file.exists())) {
-      console.log(" Belum ada catatan.");
-    } else {
-      const content = await file.text();
-      const lines = content.split("\n");
+// else if (command === "search") {
+//   if (!value) {
+//     console.log("Contoh: bun run index.ts search kata_kunci");
+//   } else {
+//     const file = Bun.file(FILE_NAME);
+//     if (!(await file.exists())) {
+//       console.log(" Belum ada catatan.");
+//     } else {
+//       const content = await file.text();
+//       const lines = content.split("\n");
 
-      console.log(`\n Hasil pencarian untuk: "${value}"`);
+//       console.log(`\n Hasil pencarian untuk: "${value}"`);
 
-      let ditemukan = false;
-      for (const catatan of lines) {
-        if (catatan.toLowerCase().includes(value.toLowerCase())) {
-          console.log(catatan);
-          ditemukan = true;
-        }
-      }
+//       let ditemukan = false;
+//       for (const catatan of lines) {
+//         if (catatan.toLowerCase().includes(value.toLowerCase())) {
+//           console.log(catatan);
+//           ditemukan = true;
+//         }
+//       }
 
-      if (!ditemukan) {
-        console.log("Tidak ditemukan catatan yang cocok.");
-      }
-    }
-  }
-}
+//       if (!ditemukan) {
+//         console.log("Tidak ditemukan catatan yang cocok.");
+//       }
+//     }
+//   }
+// }
 
 // TAMBAHKAN BAGIAN INI:
 else if (command) {
@@ -160,5 +160,5 @@ else {
   console.log("   Tambah      : bun run index.ts \"isi catatan\"");
   console.log("   Hapus       : bun run index.ts delete [nomor]");
   console.log("   Perbarui    : bun run index.ts update [nomor] \"isi baru\"");
-  console.log("   Cari        : bun run index.ts search [kata_kunci]");
+  // console.log("   Cari        : bun run index.ts search [kata_kunci]");
 } 
